@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>강유찬 오답 클리닉 8/29 — 영핏영어</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif; background: #f0f4f4; color: #2B3A3D; min-height: 100vh; display: flex; justify-content: center; padding: 20px 14px; }
+  .wrap { width: 100%; max-width: 520px; }
+  .card { background: #fff; border-radius: 16px; padding: 26px 22px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); margin-bottom: 14px; }
+  .logo { font-size: 0.8rem; font-weight: bold; letter-spacing: 1px; color: #2F7C83; margin-bottom: 10px; }
+  h1 { font-size: 1.25rem; color: #2F7C83; margin-bottom: 6px; }
+  .sub { font-size: 0.88rem; color: #6B7B7E; margin-bottom: 16px; line-height: 1.6; }
+  .intro { background: #FFF6E8; border-radius: 10px; padding: 13px 15px; font-size: 0.9rem; line-height: 1.65; margin-bottom: 16px; }
+  .intro b { color: #235E64; }
+  input[type=text] { width: 100%; padding: 13px; font-size: 1.05rem; border: 1.5px solid #DBE4E5; border-radius: 10px; }
+  .btn { display: block; width: 100%; margin-top: 14px; padding: 14px; font-size: 1.05rem; font-weight: bold; color: #fff; background: #2F7C83; border: none; border-radius: 10px; cursor: pointer; }
+  .btn:disabled { background: #b8c4c2; cursor: default; }
+  .progress { font-size: 0.85rem; color: #6B7B7E; margin-bottom: 4px; }
+  .bar { height: 6px; background: #E6F1F1; border-radius: 3px; margin-bottom: 14px; overflow: hidden; }
+  .bar > i { display: block; height: 100%; background: #2F7C83; transition: width .25s; }
+  .corner { display: inline-block; font-size: 0.75rem; font-weight: bold; color: #235E64; background: #E6F1F1; border-radius: 20px; padding: 4px 11px; margin-bottom: 10px; }
+  .ko { font-size: 0.92rem; color: #235E64; background: #FFF6E8; border-radius: 8px; padding: 9px 12px; margin-bottom: 10px; line-height: 1.5; }
+  .qtext { font-size: 1.06rem; line-height: 1.7; margin-bottom: 16px; font-weight: bold; }
+  .qtext u { text-underline-offset: 3px; }
+  .choice { display: block; width: 100%; text-align: left; padding: 13px 14px; margin-bottom: 9px; font-size: 1rem; background: #f6f9f8; border: 1.5px solid #DBE4E5; border-radius: 10px; cursor: pointer; font-family: inherit; color: #2B3A3D; }
+  .choice:active { background: #E6F1F1; }
+  .num { color: #2F7C83; font-weight: bold; margin-right: 6px; }
+  .score-big { font-size: 2rem; font-weight: bold; color: #2F7C83; text-align: center; margin: 10px 0; }
+  #submit-status { text-align: center; font-size: 0.92rem; margin: 12px 0; min-height: 1.2em; }
+  .exp { background: #f6f9f8; border-left: 4px solid #2F7C83; border-radius: 8px; padding: 12px 14px; margin-bottom: 10px; font-size: 0.92rem; line-height: 1.6; }
+  .exp.wrong { border-left-color: #c0392b; background: #fdf5f4; }
+  .exp b { color: #235E64; }
+  .exp.wrong b { color: #c0392b; }
+  .exp .rule { display: block; margin-top: 7px; padding-top: 7px; border-top: 1px dashed #DBE4E5; color: #235E64; font-weight: bold; }
+  .msg { background: #FFF6E8; border-radius: 10px; padding: 14px 16px; font-size: 0.92rem; line-height: 1.7; margin-top: 18px; }
+  .foot { text-align: center; font-size: 0.75rem; color: #6B7B7E; padding: 6px 0 16px; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- 시작 화면 -->
+  <div class="card" id="start-card">
+    <div class="logo">영핏영어 · 지나티처</div>
+    <h1>오답 클리닉 8/29</h1>
+    <p class="sub">동아(윤정미) 5과 Think like Sherlock Holmes!<br>비교급 + 허락·금지 표현 · 12문항 · 약 15분</p>
+    <div class="intro">
+      유찬아, 이번 워크시트에서 <b>순서배열 5문항, 빈칸 12칸을 전부 맞혔어</b>. may·must not은 완전히 네 것이 됐다는 뜻이야.<br><br>
+      틀린 곳은 딱 세 군데였는데, 규칙을 몰라서가 아니라 <b>한글 뜻을 안 읽고 위에 있던 단어를 그대로 옮겨 적어서</b> 생긴 일이었어.<br><br>
+      그래서 오늘은 <b>「우리말 뜻 먼저 읽기」</b> 훈련이야. 문제마다 한글 뜻을 노란 칸에 크게 넣어뒀어. 그거부터 읽고 답을 골라보자!
+    </div>
+    <input type="text" id="name-input" placeholder="이름을 입력하세요" maxlength="20" autocomplete="off">
+    <button class="btn" id="start-btn" disabled>시작하기</button>
+  </div>
+
+  <!-- 문제 화면 -->
+  <div class="card hidden" id="quiz-card">
+    <div class="progress" id="progress"></div>
+    <div class="bar"><i id="bar-fill" style="width:0%"></i></div>
+    <div class="corner" id="corner"></div>
+    <div class="ko" id="ko"></div>
+    <div class="qtext" id="qtext"></div>
+    <div id="choices"></div>
+  </div>
+
+  <!-- 결과 화면 -->
+  <div class="card hidden" id="result-card">
+    <div class="logo">영핏영어 · 지나티처</div>
+    <h1>수고했어, 유찬아!</h1>
+    <div class="score-big" id="score-line"></div>
+    <div id="submit-status"></div>
+    <button class="btn" id="kakao-btn">지나티처에게 보낼 결과 복사 (백업용)</button>
+    <div class="msg" id="teacher-msg"></div>
+    <div style="margin-top:20px">
+      <p class="sub" style="margin-bottom:10px;font-weight:bold;color:#235E64">전체 해설</p>
+      <div id="explanations"></div>
+    </div>
+  </div>
+
+  <div class="foot">영핏영어 지나티처 · 2026.08.29</div>
+</div>
+
+<script>
+"use strict";
+
+/* ══════ 결과 자동 전송 (영핏 공통 v1) ══════ */
+var ENGFIT_SUBMIT_URL = "https://script.google.com/macros/s/AKfycbz5IC3cEtaBGW10qZhrjwtjdtGugmcmYb4ZTHS4k-1LOqTRYzW-LfoAPyFB_ShjAqNp/exec";
+
+async function engfitSubmit(r) {
+  var body = JSON.stringify(r);
+  try {
+    var res = await fetch(ENGFIT_SUBMIT_URL, { method: "POST", body: body });
+    var j = await res.json();
+    return j.ok === true;
+  } catch (e) {
+    try {
+      await fetch(ENGFIT_SUBMIT_URL, { method: "POST", mode: "no-cors", body: body });
+      return true;
+    } catch (e2) { return false; }
+  }
+}
+
+var _engfitSent = false;
+async function engfitSubmitWithStatus(r) {
+  if (_engfitSent) return; _engfitSent = true;
+  var el = document.getElementById("submit-status");
+  el.textContent = "결과 전송 중...";
+  el.style.color = "#888";
+  var ok = await engfitSubmit(r);
+  if (ok) { el.textContent = "✓ 결과가 지나티처에게 자동 전송되었어요"; el.style.color = "#2F7C83"; }
+  else { el.textContent = "전송이 안 됐어요 — 아래 버튼으로 복사해서 카톡으로 보내주세요!"; el.style.color = "#c0392b"; }
+  return ok;
+}
+
+/* ══════ 문제 데이터 ══════ */
+var QUESTIONS = [
+  /* ── 코너 A · 뜻 먼저 읽고 단어 고르기 (틀린 문항: 개념요약 Cindy / His room / hamburger) ── */
+  { corner: "코너 A · 뜻 먼저 읽기",
+    ko: "지수는 민호보다 더 <b>현명하다</b>.",
+    q: "Jisu is ______ than Minho.",
+    choices: ["wiser", "stronger", "taller", "busier"],
+    answer: "wiser",
+    exp: "'현명한'은 <b>wise</b> → wiser. 시험에서 여기에 stronger(더 힘센)를 썼었지? 형태는 완벽했는데 뜻이 달랐어.",
+    rule: "한글 뜻 → 영어 단어 → 그다음에 -er. 순서를 절대 바꾸지 말기!" },
+
+  { corner: "코너 A · 뜻 먼저 읽기",
+    ko: "내 가방은 네 것보다 더 <b>크다</b>.",
+    q: "My bag is ______ than yours.",
+    choices: ["bigger", "wiser", "faster", "nicer"],
+    answer: "bigger",
+    exp: "'큰'은 <b>big</b> → bigger. 시험지에서 이 자리에 wiser를 썼는데, wise는 '현명한'이라 가방·방 크기에는 쓸 수 없어.",
+    rule: "wise = 사람의 머리(현명함) / big = 물건의 크기. 사람이냐 물건이냐로 갈라라." },
+
+  { corner: "코너 A · 뜻 먼저 읽기",
+    ko: "이 피자는 저 빵보다 더 <b>맛있다</b>.",
+    q: "This pizza tastes ______ than that bread.",
+    choices: ["more delicious", "more important", "more difficult", "more famous"],
+    answer: "more delicious",
+    exp: "'맛있는'은 <b>delicious</b>. important는 '중요한'이야 — 시험에서 이 자리에 more important를 썼었어.",
+    rule: "taste(맛이 나다) 뒤에는 맛에 관한 말! delicious·sweet·salty." },
+
+  { corner: "코너 A · 뜻 먼저 읽기",
+    ko: "오늘은 어제보다 더 <b>덥다</b>.",
+    q: "Today is ______ than yesterday.",
+    choices: ["hotter", "hoter", "more hot", "hottest"],
+    answer: "hotter",
+    exp: "h-o-t은 '단모음(o) + 단자음(t)'이라 끝 자음 t를 한 번 더 쓰고 -er → <b>hotter</b>. hoter는 t가 하나뿐이라 틀렸고, hot처럼 짧은 단어엔 more를 붙이지 않아.",
+    rule: "big·hot·thin처럼 짧은 단어는 끝 자음 두 번! bigger, hotter, thinner." },
+
+  { corner: "코너 A · 뜻 먼저 읽기",
+    ko: "big의 비교급으로 <b>바르게</b> 쓴 것은?",
+    q: "big → ______",
+    choices: ["bigger", "biger", "more big", "bigest"],
+    answer: "bigger",
+    exp: "g를 한 번 더 써서 <b>bigger</b>. 시험지에 'bisser'라고 적었는데 s가 아니라 <b>g</b>야. 글자를 천천히 또박또박 쓰면 실수가 확 줄어들어.",
+    rule: "big + g + er = bigger. 소리 내어 '비-거'가 아니라 '비-그-어'로 끊어 읽어보기." },
+
+  /* ── 코너 B · than 뒤에 주어+동사 (틀린 문항: I arrived earlier than ___) ── */
+  { corner: "코너 B · than 뒤 주어+동사",
+    ko: "나는 <b>그들이 도착한 것보다</b> 더 일찍 도착했다.",
+    q: "I arrived earlier than ______.",
+    choices: ["they did", "them did", "did they", "they was"],
+    answer: "they did",
+    exp: "than 뒤에는 <b>주어 + 동사</b>를 쓸 수 있어. 주어는 they(그들이), 동사는 arrived를 대신하는 <b>did</b>. them은 목적격이라 주어 자리에 못 오고, did they는 의문문 순서야.",
+    rule: "than 뒤에 사람이 오면 '그 사람이 ~한 것보다'. 주어(they) + 동사(did) 순서 그대로!" },
+
+  { corner: "코너 B · than 뒤 주어+동사",
+    ko: "그녀는 <b>내가 부르는 것보다</b> 노래를 더 잘 부른다.",
+    q: "She sings better than ______.",
+    choices: ["I do", "me do", "I am", "I did"],
+    answer: "I do",
+    exp: "sings(노래한다)를 대신하는 동사는 <b>do</b>. me는 목적격이라 주어가 못 되고, am은 be동사라 sings를 대신할 수 없어. I did는 과거라서 현재 문장과 시제가 안 맞아.",
+    rule: "일반동사(sing, run, like)를 대신할 땐 do/does/did. be동사는 be동사끼리!" },
+
+  /* ── 코너 C · 덩어리째 외우기 (틀린 문항: Lv.2 영작 1번 / 대화문5 4번) ── */
+  { corner: "코너 C · 덩어리째 외우기",
+    ko: "실례합니다, 여기서는 <b>통화하시면</b> 안 됩니다.",
+    q: "Excuse me, but you must not ______ here.",
+    choices: ["talk on the phone", "talk phone on the", "on talk the phone", "the phone talk on"],
+    answer: "talk on the phone",
+    exp: "'통화하다'는 <b>talk on the phone</b> 통째로 한 덩어리야. 배열영작 1번에서 단어를 하나씩 따로 옮기다가 순서가 섞였었지.",
+    rule: "talk / on / the phone → 세 조각이 아니라 '통화하다' 한 덩어리. 통으로 소리내어 외우기!" },
+
+  { corner: "코너 C · 덩어리째 외우기",
+    ko: "여기는 <b>좀(약간)</b> 어두운데요.",
+    q: "It's ______ dark in here.",
+    choices: ["a little", "little", "a few", "few"],
+    answer: "a little",
+    exp: "'조금, 약간'은 <b>a little</b>. 대화문 5에서 a를 빠뜨려 'little dark'라고 썼는데, a가 없는 little은 '거의 없는'이라는 반대에 가까운 뜻이 돼버려.",
+    rule: "a little = 조금 있음(긍정) / little = 거의 없음(부정). a 하나로 뜻이 뒤집힌다!" },
+
+  /* ── 누적 복습 · 허락과 금지 (지난 워크시트에서 전부 맞힌 부분 유지하기) ── */
+  { corner: "누적 복습 · 허락과 금지",
+    ko: "A: 제가 옆에 앉아도 될까요?  B: <b>아니요, 안 됩니다.</b>",
+    q: "A: May I sit next to you?  B: No, you ______.",
+    choices: ["may not", "don't have to", "need not", "may"],
+    answer: "may not",
+    exp: "May I ~?의 짝은 <b>Yes, you may. / No, you may not.</b> 물어본 조동사(may)를 그대로 돌려주는 게 규칙이야. don't have to·need not은 '안 해도 된다(자유)'라서 허락을 거절하는 말이 아니야.",
+    rule: "May I ~? 로 물으면 답도 may로. 짝을 통째로 외우기!" },
+
+  { corner: "누적 복습 · 허락과 금지",
+    ko: "B: 죄송해요, 휴대폰을 끌게요.  W: <b>그럴 필요는 없어요.</b> 문자하는 건 괜찮아요.",
+    q: "B: I'll turn off my phone.  W: You ______ your phone. Texting is OK.",
+    choices: ["don't have to turn off", "must not turn off", "may not turn off", "cannot turn off"],
+    answer: "don't have to turn off",
+    exp: "폰을 꺼도 되고 안 꺼도 되는 <b>자유</b>를 말하고 있어 → don't have to. must not을 쓰면 '폰을 끄면 절대 안 된다'는 이상한 금지가 돼. (교과서에서는 뒤를 생략하고 'You don't have to.'까지만 말했어.)",
+    rule: "must not = 절대 금지 / don't have to = 안 해도 됨(자유). '금지냐 자유냐'로 갈라라!" },
+
+  { corner: "누적 복습 · 허락과 금지",
+    ko: "박물관 안에서 <b>뛰면 안 돼.</b>",
+    q: "You ______ inside the museum.",
+    choices: ["must not run", "don't have to run", "must not to run", "must not running"],
+    answer: "must not run",
+    exp: "'~하면 안 된다'는 금지니까 <b>must not + 동사원형</b> → must not run. don't have to run은 '안 뛰어도 된다'라서 뜻이 정반대고, must not 뒤에는 to나 -ing가 아니라 동사원형이 와.",
+    rule: "must not + 동사원형. to도 -ing도 붙이지 않는다." }
+];
+
+/* ══════ 진행 로직 ══════ */
+var studentName = "";
+var current = 0;
+var correctCount = 0;
+var wrongNumbers = [];
+var answersLog = [];
+var startTime = 0;
+
+var nameInput = document.getElementById("name-input");
+var startBtn = document.getElementById("start-btn");
+
+nameInput.addEventListener("input", function () {
+  startBtn.disabled = nameInput.value.trim().length === 0;
+});
+
+startBtn.addEventListener("click", function () {
+  studentName = nameInput.value.trim();
+  if (!studentName) return;
+  startTime = Date.now();
+  document.getElementById("start-card").classList.add("hidden");
+  document.getElementById("quiz-card").classList.remove("hidden");
+  showQuestion();
+});
+
+function shuffle(arr) {
+  var a = arr.slice();
+  for (var i = a.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+
+var CIRCLED = ["①", "②", "③", "④", "⑤"];
+
+function showQuestion() {
+  var q = QUESTIONS[current];
+  document.getElementById("progress").textContent = (current + 1) + " / " + QUESTIONS.length;
+  document.getElementById("bar-fill").style.width = Math.round((current / QUESTIONS.length) * 100) + "%";
+  document.getElementById("corner").textContent = q.corner;
+  document.getElementById("ko").innerHTML = q.ko;
+  document.getElementById("qtext").innerHTML = "Q" + (current + 1) + ". " + q.q;
+  var box = document.getElementById("choices");
+  box.innerHTML = "";
+  shuffle(q.choices).forEach(function (c, i) {
+    var b = document.createElement("button");
+    b.className = "choice";
+    b.innerHTML = '<span class="num">' + CIRCLED[i] + "</span>" + c;
+    b.addEventListener("click", function () { pick(c); });
+    box.appendChild(b);
+  });
+}
+
+var locked = false;
+function pick(choice) {
+  if (locked) return; locked = true;
+  var q = QUESTIONS[current];
+  var ok = choice === q.answer;
+  if (ok) correctCount++;
+  else wrongNumbers.push(current + 1);
+  answersLog.push({ no: current + 1, ok: ok, chosen: choice, answer: q.answer });
+  setTimeout(function () {
+    locked = false;
+    current++;
+    if (current < QUESTIONS.length) showQuestion();
+    else showResult();
+  }, 250);
+}
+
+function teacherMessage() {
+  var n = QUESTIONS.length;
+  if (correctCount === n) return "12개 전부 정답! 뜻을 먼저 읽는 습관이 완전히 잡혔어. 이 상태로 시험장 가면 돼. 정말 잘했다 · 영핏 지나티처";
+  if (correctCount >= n - 2) return "거의 다 맞았어! 틀린 건 " + wrongNumbers.join(", ") + "번뿐이야. 해설의 굵은 글씨 한 줄만 다시 읽고 자면 내일은 완벽해질 거야 · 영핏 지나티처";
+  if (correctCount >= n / 2) return "절반 넘게 맞았어. 잘 오고 있다는 뜻이야! " + wrongNumbers.join(", ") + "번 해설을 소리 내어 한 번만 읽어보자. 유찬이는 규칙을 알면 바로 적용하는 힘이 있어 · 영핏 지나티처";
+  return "괜찮아, 오늘은 헷갈리는 곳을 찾아내는 날이었어. 틀린 " + wrongNumbers.join(", ") + "번은 수업 때 같이 잡자. 순서배열·빈칸을 다 맞힌 실력이면 금방 따라잡아 · 영핏 지나티처";
+}
+
+function showResult() {
+  document.getElementById("quiz-card").classList.add("hidden");
+  document.getElementById("result-card").classList.remove("hidden");
+  document.getElementById("score-line").textContent = correctCount + " / " + QUESTIONS.length;
+  document.getElementById("teacher-msg").textContent = teacherMessage();
+
+  var expBox = document.getElementById("explanations");
+  QUESTIONS.forEach(function (q, i) {
+    var log = answersLog[i];
+    var d = document.createElement("div");
+    d.className = "exp" + (log.ok ? "" : " wrong");
+    d.innerHTML = "<b>Q" + (i + 1) + ". " +
+      (log.ok ? "정답! (" + q.answer + ")" : "오답 — 내 답: " + log.chosen + " / 정답: " + q.answer) +
+      "</b><br>" + q.exp + '<span class="rule">· ' + q.rule + "</span>";
+    expBox.appendChild(d);
+  });
+
+  engfitSubmitWithStatus({
+    quizId: "clinic-yuchan-0829",
+    quizTitle: "강유찬 오답 클리닉 8/29 (비교급·허락과 금지)",
+    student: studentName,
+    score: correctCount,
+    total: QUESTIONS.length,
+    wrong: wrongNumbers,
+    durationSec: Math.round((Date.now() - startTime) / 1000),
+    detail: answersLog
+  });
+}
+
+document.getElementById("kakao-btn").addEventListener("click", function () {
+  var msg = "[영핏] 강유찬 오답 클리닉 8/29 결과\n학생: " + studentName +
+            "\n점수: " + correctCount + "/" + QUESTIONS.length +
+            "\n틀린 문항: " + (wrongNumbers.length ? wrongNumbers.join(", ") + "번" : "없음") +
+            "\n걸린 시간: " + Math.round((Date.now() - startTime) / 1000) + "초";
+  navigator.clipboard.writeText(msg).then(function () {
+    document.getElementById("kakao-btn").textContent = "복사 완료! 카톡에 붙여넣기 하세요 ✓";
+  }).catch(function () {
+    prompt("아래 내용을 길게 눌러 복사하세요", msg);
+  });
+});
+</script>
+</body>
+</html>
